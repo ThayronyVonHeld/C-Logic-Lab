@@ -183,17 +183,6 @@ Para executar:
 
 ---
 
-## 📈 Exercício Prático de Fixação
-
-1. Criar um ficheiro chamado `main.c`.
-2. Escrever o programa `Hello, World!`.
-3. Compilar utilizando o GCC.
-4. Executar o programa pelo terminal.
-5. Alterar a mensagem apresentada e compilar novamente.
-6. Experimentar compilar utilizando `-std=c17 -Wall -Wextra -Wpedantic`.
-
----
-
 ## 🎓 Resumo para Consulta Rápida
 
 * C necessita de um **compilador** (como GCC, Clang ou MSVC) para gerar um executável nativo.

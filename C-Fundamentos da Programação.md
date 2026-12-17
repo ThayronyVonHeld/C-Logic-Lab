@@ -47,18 +47,7 @@ C — Fundamentos da Programação
 - Cuidados com buffers e leitura de dados.
 - Pequenos programas interativos.
 
-06 — Funções
-- Declaração e definição de funções.
-- Protótipos de funções.
-- Chamada de funções.
-- Parâmetros e argumentos.
-- Valores de retorno e tipo void.
-- Passagem de argumentos por valor.
-- Escopo de variáveis: local e global.
-- Recursividade (introdução).
-- Organização do código em funções.
-
-07 — Estruturas condicionais
+06 — Estruturas condicionais
 - Estruturas if, else if e else.
 - Estrutura switch e case.
 - Utilização de break e default.
@@ -67,7 +56,7 @@ C — Fundamentos da Programação
 - Operadores lógicos aplicados a condições.
 - Exercícios práticos de validação e tomada de decisão.
 
-08 — Estruturas de repetição
+07 — Estruturas de repetição
 - Estrutura for.
 - Estrutura while.
 - Estrutura do-while.
@@ -77,6 +66,17 @@ C — Fundamentos da Programação
 - Percorrer arrays com estruturas de repetição.
 - Condições de paragem e loops infinitos.
 - Exercícios práticos de repetição e processamento de dados.
+
+08 — Funções
+- Declaração e definição de funções.
+- Protótipos de funções.
+- Chamada de funções.
+- Parâmetros e argumentos.
+- Valores de retorno e tipo void.
+- Passagem de argumentos por valor.
+- Escopo de variáveis: local e global.
+- Recursividade (introdução).
+- Organização do código em funções.
 
 09 — Estruturas, organização e fundamentos de dados
 - Criação de estruturas com struct.

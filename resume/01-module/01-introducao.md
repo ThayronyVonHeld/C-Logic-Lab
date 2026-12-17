@@ -157,7 +157,7 @@ flowchart TD
 
 * **Controlo direto**: permite manipular periféricos e registos de hardware sem camadas de abstração pesadas.
 * **Recursos limitados**: ideal para microcontroladores e dispositivos com pouca memória e poder de processamento.
-* **Suporte universal**: amplamente adotada e suportada pelos principais fabricantes de hardware e microcontroladores (como em plataformas STM32, Arduino e IoT).
+* **Suporte universal**: amplamente adotada e suportada pelos principais fabricantes de hardware e microcontroladores (como em plataformas STM32 e IoT).
 
 ---
 
