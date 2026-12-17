@@ -1,4 +1,4 @@
-# 🛠️ Guia de Instalação - C + VS Code + GCC no Windows
+# 🛠️ Guia de Instalação — C + VS Code + GCC no Windows
 
 > Ambiente completo para desenvolver em **linguagem C no Windows 10/11**.
 
@@ -23,15 +23,15 @@
 | Ferramenta | Função | Link |
 | --- | --- | --- |
 | **Visual Studio Code** | Editor de código-fonte | [![VS Code](https://img.icons8.com/?size=100&id=i19Ns28h30P4&format=png&color=000000)](https://code.visualstudio.com/) |
-| **MSYS2 — UCRT64** | Ambiente de desenvolvimento e gestão de pacotes | [![MSYS2](https://img.shields.io/badge/MSYS2-000000?style=for-the-badge&logo=windows-terminal&logoColor=white)](https://www.msys2.org/) |
-| **GCC** | Compilador da linguagem C | [![GCC](https://img.shields.io/badge/GCC-00599C?style=for-the-badge&logo=gnu&logoColor=white)](https://gcc.gnu.org/) |
+| **MSYS2 — UCRT64** | Ambiente de desenvolvimento e gestão de pacotes | [![MSYS2](https://img.icons8.com/?size=100&id=9v2JfN7VKpVj&format=png&color=000000)](https://www.msys2.org/) |
+| **GCC** | Compilador da linguagem C | [![GCC](https://brandpnglogo.com/gcc-original)](https://gcc.gnu.org/) |
 | **C/C++ — Microsoft** | IntelliSense, navegação e depuração | [![C/C++](https://img.icons8.com/?size=100&id=y7WGoWNuIWac&format=png&color=000000)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
 
 ---
 
 ## 🚀 Etapa 1 — Instalar o Visual Studio Code
 
-[![Download VS Code](https://img.shields.io/badge/⬇️_Download_for_Windows-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/Download)
+➡️ **[Download VS Code para Windows](https://code.visualstudio.com/Download)**
 
 1. Acede ao site oficial: [Visual Studio Code](https://code.visualstudio.com/)
 2. Clica em **Download for Windows**.
@@ -57,7 +57,7 @@
 
 > 🌐 O MSYS2 será responsável por disponibilizar o ambiente no qual vamos instalar o GCC e o GDB.
 
-[![Download MSYS2](https://img.shields.io/badge/⬇️_Download_MSYS2-000000?style=for-the-badge&logo=windows-terminal&logoColor=white)](https://www.msys2.org/)
+➡️ **[Download MSYS2](https://www.msys2.org/)**
 
 1. Acede ao site oficial: [MSYS2](https://www.msys2.org/)
 2. Clica em **Download**.
@@ -211,7 +211,7 @@ C:\msys64\ucrt64\bin\gcc.exe
 
 ## 🚀 Etapa 5 — Instalar a extensão C/C++ da Microsoft
 
-[![Instalar C/C++](https://img.shields.io/badge/⬇️_Instalar_C%2FC%2B%2B-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+➡️ **[Instalar C/C++ — Microsoft Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)**
 
 1. Abre o Visual Studio Code.
 2. Pressiona `Ctrl + Shift + X`.
@@ -494,27 +494,8 @@ O programa será compilado e a execução será interrompida no breakpoint.
 
 ---
 
-## 🚀 Etapa 9 — Verificação final da instalação
 
-### ✅ Checklist de instalação
-
-| # | Item | Estado |
-| --- | --- | --- |
-| 1 | VS Code instalado e a funcionar | ☐ |
-| 2 | MSYS2 instalado na pasta `C:\msys64` | ☐ |
-| 3 | Ambiente MSYS2 UCRT64 disponível | ☐ |
-| 4 | GCC instalado e reconhecido no terminal | ☐ |
-| 5 | G++ instalado e reconhecido no terminal | ☐ |
-| 6 | GDB instalado e reconhecido no terminal | ☐ |
-| 7 | Diretório `C:\msys64\ucrt64\bin` adicionado ao PATH | ☐ |
-| 8 | Extensão C/C++ da Microsoft instalada | ☐ |
-| 9 | IntelliSense configurado para GCC e C17 | ☐ |
-| 10 | Compilação pelo `Ctrl + Shift + B` a funcionar | ☐ |
-| 11 | Depuração pelo `F5` a funcionar | ☐ |
-
----
-
-## 🚀 Etapa 10 — Como ficará o teu ambiente
+## 🚀 Etapa 9 — Como ficará o teu ambiente
 
 ```text
 Estudos-C
@@ -532,13 +513,12 @@ Estudos-C
 
 | Recurso | Link |
 | --- | --- |
-| **Visual Studio Code** | [![VS Code](https://img.shields.io/badge/Visual_Studio_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/) |
-| **MSYS2** | [![MSYS2](https://img.shields.io/badge/MSYS2-000000?style=for-the-badge&logo=windows-terminal&logoColor=white)](https://www.msys2.org/) |
-| **Microsoft — GCC e MinGW no Windows** | [![Docs](https://img.shields.io/badge/Docs_Microsoft-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://code.visualstudio.com/docs/cpp/config-mingw) |
-| **Configuração do IntelliSense** | [![IntelliSense](https://img.shields.io/badge/IntelliSense_Schema-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference) |
-| **Extensão C/C++ da Microsoft** | [![C/C++](https://img.shields.io/badge/Marketplace_C%2FC%2B%2B-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
+| **Visual Studio Code** | [code.visualstudio.com](https://code.visualstudio.com/) |
+| **MSYS2** | [msys2.org](https://www.msys2.org/) |
+| **Microsoft — GCC e MinGW no Windows** | [code.visualstudio.com/docs/cpp/config-mingw](https://code.visualstudio.com/docs/cpp/config-mingw) |
+| **Configuração do IntelliSense** | [code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference) |
+| **Extensão C/C++ da Microsoft** | [marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
 
 ---
 
-
->💡**Dica:** Utiliza **C17**, compila com `-Wall -Wextra` e habitua-te a utilizar o **terminal** e o **depurador**, em vez de depender exclusivamente de um botão para executar os programas.
+> 💡 **Dica:** Utiliza **C17**, compila com `-Wall -Wextra` e habitua-te a utilizar o **terminal** e o **depurador**, em vez de depender exclusivamente de um botão para executar os programas.

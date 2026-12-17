@@ -13,16 +13,16 @@
 
 ---
 
-## 📜 Fluxo de Entrada e Saída (I/O)
+## 🛠️ Introdução
+A entrada e saída de dados, também conhecida como Input/Output (I/O), permite que um programa receba informações do utilizador e apresente resultados no ecrã.
 
-```mermaid
-flowchart LR
-    A["Teclado / Utilizador"] -->|"stdin<br>(Buffer de entrada)"| B["scanf() / fgets() / getchar()"]
-    B --> C["Programa em C<br>(Variáveis em Memória)"]
-    C --> D["printf() / puts() / putchar()"]
-    D -->|"stdout / stderr"| E["Terminal / Ecrã"]
+Em C, as principais funções utilizadas para isso pertencem à biblioteca stdio.h (Standard Input/Output).
 
-```
+As duas funções fundamentais são:
+- printf() — apresenta informações no ecrã.
+- scanf() — recebe dados introduzidos pelo utilizador.
+
+Também vamos conhecer fgets(), uma alternativa importante para ler textos e strings.
 
 ---
 

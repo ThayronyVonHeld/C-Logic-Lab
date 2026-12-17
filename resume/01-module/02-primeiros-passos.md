@@ -61,6 +61,8 @@ O compilador traduz o código escrito pelo programador para instruções que o p
 
 ## 🚀 Instalação e Configuração
 
+Para saber mais com como instalar e configurar o ambiente de desenvolvimento em C clique em https://github.com/ThayronyVonHeld/C-Logic-Lab/blob/main/docs/Instalacao-ambiente-windows.md
+
 ### Compiladores por Sistema Operativo
 
 | Sistema Operativo | Opções de Compilador |
@@ -84,36 +86,6 @@ gcc --version
 
 ---
 
-## 📊 Estrutura Básica de um Programa em C
-
-### Primeiro Programa — `Hello, World!`
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    printf("Hello, World!\n");
-
-    return 0;
-}
-
-```
-
-| Elemento | Função |
-| --- | --- |
-| `#include` | Diretiva que inclui um ficheiro de cabeçalho com declarações necessárias. |
-| `<stdio.h>` | Biblioteca padrão de entrada e saída (disponibiliza `printf()` e `scanf()`). |
-| `int main(void)` | Função principal e ponto de entrada do programa (`int` indica retorno inteiro; `void` indica ausência de argumentos). |
-| `{ }` | Delimitam o bloco de código da função. |
-| `printf()` | Apresenta informações no terminal. |
-| `\n` | Representa uma quebra de linha. |
-| `return 0;` | Indica ao sistema operativo que o programa terminou com sucesso. |
-| `;` | Finaliza uma instrução. |
-
-> 🌐 **Boa Prática**: Em C, a forma recomendada e padrão para declarar a função principal sem argumentos é `int main(void)`. Evite usar `void main()`, pois não segue o padrão da linguagem.
-
----
-
 ## 🔄 Código-Fonte, Compilação, Ligação e Execução
 
 ### Os Principais Ficheiros do Processo
@@ -127,18 +99,6 @@ int main(void) {
 | `.o` / `.obj` | Ficheiro de código-objeto. |
 | `.exe` | Executável do Windows. |
 
----
-
-## 📜 Fluxo de Construção de um Programa em C
-
-```mermaid
-flowchart LR
-    A["1. Código-fonte<br>(main.c)"] -->|"Pré-processamento<br>e Compilação"| B["2. Assembly<br>(main.s)"]
-    B -->|"Assembly"| C["3. Código-objeto<br>(main.o)"]
-    C -->|"Linker<br>(Ligação)"| D["4. Executável<br>(programa.exe)"]
-    D --> E["5. Execução<br>(SO / CPU)"]
-
-```
 ---
 
 ## 🌍 Utilização do Terminal e Compilação
@@ -179,6 +139,51 @@ Para executar:
 * **Linux ou macOS**: `./programa`
 
 ---
+
+## 📜 Fluxo de Construção de um Programa em C
+
+```mermaid
+flowchart LR
+    A["1. Código-fonte<br>(main.c)"] -->|"Pré-processamento<br>e Compilação"| B["2. Assembly<br>(main.s)"]
+    B -->|"Assembly"| C["3. Código-objeto<br>(main.o)"]
+    C -->|"Linker<br>(Ligação)"| D["4. Executável<br>(programa.exe)"]
+    D --> E["5. Execução<br>(SO / CPU)"]
+
+```
+
+---
+
+## 📊 Estrutura Básica de um Programa em C
+
+### Primeiro Programa — `Hello, World!`
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello, World!\n");
+
+    return 0;
+}
+
+```
+
+| Elemento | Função |
+| --- | --- |
+| `#include` | Diretiva que inclui um ficheiro de cabeçalho com declarações necessárias. |
+| `<stdio.h>` | Biblioteca padrão de entrada e saída (disponibiliza `printf()` e `scanf()`). |
+| `int main(void)` | Função principal e ponto de entrada do programa (`int` indica retorno inteiro; `void` indica ausência de argumentos). |
+| `{ }` | Delimitam o bloco de código da função. |
+| `printf()` | Apresenta informações no terminal. |
+| `\n` | Representa uma quebra de linha. |
+| `return 0;` | Indica ao sistema operativo que o programa terminou com sucesso. |
+| `;` | Finaliza uma instrução. |
+
+> 🌐 **Boa Prática**: Em C, a forma recomendada e padrão para declarar a função principal sem argumentos é `int main(void)`. Evite usar `void main()`, pois não segue o padrão da linguagem.
+
+---
+
+
 
 ## 🎓 Resumo para Consulta Rápida
 

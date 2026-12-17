@@ -12,10 +12,10 @@ O próprio Linux já possui um ambiente de desenvolvimento bastante adequado par
 
 | Ferramenta | Função | Link |
 | --- | --- | --- |
-| **Visual Studio Code** | Editor de código | [![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/) |
-| **GCC** | Compilador C | [![GCC](https://img.shields.io/badge/GCC-00599C?style=for-the-badge&logo=gnu&logoColor=white)](https://gcc.gnu.org/) |
-| **GDB** | Depurador | [![GDB](https://img.shields.io/badge/GDB-A42E2B?style=for-the-badge&logo=gnu&logoColor=white)](https://www.sourceware.org/gdb/) |
-| **C/C++ — Microsoft** | IntelliSense e depuração integrada | [![C/C++](https://img.shields.io/badge/C%2FC%2B%2B-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
+| **Visual Studio Code** | Editor de código | [![VS Code](https://img.icons8.com/?size=100&id=i19Ns28h30P4&format=png&color=000000)](https://code.visualstudio.com/) |
+| **GCC** | Compilador C | [![GCC](https://brandpnglogo.com/gcc-original)](https://gcc.gnu.org/) |
+| **GDB** | Depurador | [![GDB](https://img.icons8.com/?size=100&id=9v2JfN7VKpVj&format=png&color=000000)](https://www.sourceware.org/gdb/) |
+| **C/C++ — Microsoft** | IntelliSense e depuração integrada | [![C/C++](https://img.icons8.com/?size=100&id=y7WGoWNuIWac&format=png&color=000000)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
 
 ---
 
@@ -84,6 +84,8 @@ Resultado habitual:
 
 ### 3.1 Descarregar o `.deb` oficial
 
+➡️ **[Download oficial do VS Code](https://code.visualstudio.com/download)**
+
 1. Acede a [Download oficial do VS Code](https://code.visualstudio.com/download).
 2. Na secção **Linux**, seleciona `.deb`.
 3. Escolhe a arquitetura correspondente ao teu computador (normalmente `x64`).
@@ -115,7 +117,7 @@ code
 
 O procedimento é **igual ao Windows**.
 
-[![Instalar C/C++](https://img.shields.io/badge/⬇️_Instalar_C%2FC%2B%2B-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+➡️ **[Instalar C/C++ — Microsoft Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)**
 
 1. Abre o VS Code.
 2. Pressiona `Ctrl + Shift + X`.
@@ -350,8 +352,8 @@ Comparação das duas configurações que preparámos.
 
 | Recurso | Link |
 | --- | --- |
-| **Visual Studio Code** | [![VS Code](https://img.shields.io/badge/Visual_Studio_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/) |
-| **Download VS Code (Linux)** | [![Download](https://img.shields.io/badge/⬇️_Download_Linux-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/download) |
-| **Extensão C/C++ da Microsoft** | [![C/C++](https://img.shields.io/badge/Marketplace_C%2FC%2B%2B-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
-| **Documentação GCC** | [![GCC Docs](https://img.shields.io/badge/GCC_Documentation-00599C?style=for-the-badge&logo=gnu&logoColor=white)](https://gcc.gnu.org/onlinedocs/) |
-| **Documentação GDB** | [![GDB Docs](https://img.shields.io/badge/GDB_Documentation-A42E2B?style=for-the-badge&logo=gnu&logoColor=white)](https://sourceware.org/gdb/documentation/) |
+| **Visual Studio Code** | [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Download VS Code (Linux)** | [code.visualstudio.com/download](https://code.visualstudio.com/download) |
+| **Extensão C/C++ da Microsoft** | [marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
+| **Documentação GCC** | [gcc.gnu.org/onlinedocs](https://gcc.gnu.org/onlinedocs/) |
+| **Documentação GDB** | [sourceware.org/gdb/documentation](https://sourceware.org/gdb/documentation/) |

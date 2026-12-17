@@ -14,18 +14,6 @@
 
 ---
 
-## 📜 Ciclo de Vida e Memória de uma Variável
-
-```mermaid
-flowchart LR
-    A["1. Declaração<br>(int idade;)"] --> B["2. Inicialização<br>(idade = 25;)"]
-    B --> C["3. Utilização / Leitura<br>(printf('%d', idade))"]
-    C --> D["4. Alteração<br>(idade = 26;)"]
-
-```
-
----
-
 ## 🧩 O Que São Variáveis?
 
 ### Declaração, Inicialização e Alteração
@@ -123,6 +111,18 @@ int main(void) {
 
 ---
 
+## 📜 Ciclo de Vida e Memória de uma Variável
+
+```mermaid
+flowchart LR
+    A["1. Declaração<br>(int idade;)"] --> B["2. Inicialização<br>(idade = 25;)"]
+    B --> C["3. Utilização / Leitura<br>(printf('%d', idade))"]
+    C --> D["4. Alteração<br>(idade = 26;)"]
+
+```
+
+---
+
 ## 🔄 Comentários e Boas Práticas
 
 ### Documentando o Código
@@ -138,14 +138,12 @@ int main(void) {
 
 ## 🌍 Arrays de Caracteres e Strings em C
 
-### Não Existe Tipo `String` Nativo
+Uma diferença importante entre C e linguagens como Kotlin é que C não possui um tipo String nativo.
 
-Em C, uma string é representada por um **array de `char` terminado pelo caractere nulo (`\0`)**, que indica exatamente onde a palavra termina:
+Em C, uma string é representada normalmente por um array de caracteres (char) terminado por um caractere especial chamado terminador nulo (\0), que indica exatamente onde a palavra termina:
 
 ```c
 char nome[] = "Thayrony"; // Ocupa 9 posições: 8 letras + '\0' no índice 8
-char palavra[] = {'C', 'a', 's', 'a', '\0'};
-
 ```
 
 ```mermaid
@@ -157,6 +155,23 @@ flowchart LR
 * `'A'` é um **caractere** (`char`), enquanto `"A"` é uma **string** (`'A'` + `'\0'`).
 * O tamanho do array deve comportar sempre todos os caracteres **mais 1 posição para o `\0`** (ex: `char nome[4] = "Ana";`).
 
+
+- Também podemos inicializar um array caractere por caractere:
+```c
+char palavra[] = {'C', 'a', 's', 'a', '\0'};
+```
+
+- Diferença entre caractere e string:
+```c
+char letra = 'A';
+char palavra[] = "Ana";
+```
+
+-> char letra: armazena um único caractere.
+-> char palavra[]: armazena vários  caracteres e o terminador nulo.
+
+> Atenção: o tamanho do array precisa comportar todos os caracteres e o \0.
+> char nome[4] = "Ana"; // Correto
 ---
 
 ## 📈 Especificadores de Formato (`printf` e `scanf`)

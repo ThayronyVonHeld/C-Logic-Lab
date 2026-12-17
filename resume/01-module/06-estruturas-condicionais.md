@@ -138,7 +138,7 @@ printf("%s\n", classificacao);
 | **`==` / `!=`** | Relacional | Igual a / Diferente de | `idade == 18`, `opcao != 0` |
 | **`>` / `<` / `>=` / `<=`** | Relacional | Comparações de ordem | `nota >= 10 && nota <= 20` |
 | **`&&`** | Lógico (AND) | Verdadeiro apenas se **todas** as condições forem verdadeiras | `idade >= 18 && autorizado == 1` |
-| **`||`** | Lógico (OR) | Verdadeiro se **pelo menos uma** condição for verdadeira | `dia == 6 || dia == 7` |
+| **`\|\|`** | Lógico (OR) | Verdadeiro se **pelo menos uma** condição for verdadeira | `dia == 6 || dia == 7` |
 | **`!`** | Lógico (NOT) | Inverte o valor lógico | `!autorizado` |
 
 > 🌐 **Curto-circuito (*short-circuit*)**: Em `&&` e `||`, o C deixa de avaliar a segunda condição se o resultado já estiver definido pela primeira (ex: se `idade >= 18` for falso no `&&`, `autorizado == 1` nem chega a ser avaliado).
