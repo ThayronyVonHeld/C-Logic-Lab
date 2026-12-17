@@ -13,23 +13,16 @@
 
 ---
 
-## 📜 Linha do Tempo da Linguagem C
+## 🌱 Primeiros Passos e Definição
 
-```mermaid
-timeline
-    title Evolução Histórica da Linguagem C
-    1969-1973 : Início e consolidação<br>nos Bell Labs (1.ª versão em 1972)
-    1973 : Reescrita do sistema<br>operativo UNIX em C
-    1978 : Publicação do K&R C<br>(Kernighan e Ritchie)
-    1989/1990 : Primeira padronização<br>oficial ANSI/ISO (C89 / C90)
-    1999 : Lançamento do C99<br>(//, inline, long long, VLA)
-    2011 : Lançamento do C11<br>(concorrência, _Atomic, _Generic)
-    2018 : Lançamento do C17<br>(revisão corretiva do C11)
-    2024 : Lançamento do C23<br>(revisão moderna mais recente)
+### O Que é a Linguagem C?
 
-```
+* Uma linguagem de **propósito geral**, compilada e estruturada, desenvolvida com foco em **eficiência, controlo e proximidade com o hardware**.
+* **Estaticamente tipada**: os tipos das variáveis (`int`, `float`, `double`, `char`) são definidos e verificados durante a compilação.
+* **Linguagem de nível médio**: combina recursos de alto nível (condicionais, funções, ciclos) com recursos de baixo nível (ponteiros e manipulação direta de memória).
 
 ---
+
 
 ## 🧩 Origem e Contexto Histórico
 
@@ -46,16 +39,6 @@ timeline
 
 
 > 💡 **Curiosidade**: A linguagem C não surgiu apenas como uma nova ferramenta académica, mas como uma solução prática para resolver um problema real: construir software de sistema que fosse rápido como o Assembly, mas sem ficar preso a uma única arquitetura de processador.
-
----
-
-## 🌱 Primeiros Passos e Definição
-
-### O Que é a Linguagem C?
-
-* Uma linguagem de **propósito geral**, compilada e estruturada, desenvolvida com foco em **eficiência, controlo e proximidade com o hardware**.
-* **Estaticamente tipada**: os tipos das variáveis (`int`, `float`, `double`, `char`) são definidos e verificados durante a compilação.
-* **Linguagem de nível médio**: combina recursos de alto nível (condicionais, funções, ciclos) com recursos de baixo nível (ponteiros e manipulação direta de memória).
 
 ---
 
