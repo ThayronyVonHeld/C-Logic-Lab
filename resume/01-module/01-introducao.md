@@ -125,7 +125,7 @@ flowchart TD
 
 | Característica | Significado |
 | --- | --- |
-| **Linguagem compilada** | O código-fonte é transformado em código executável por um compilador. |
+| **Linguagem compilada** | O código-fonte é transformado em código executável por um compilador. [Saiba Mais](https://github.com/ThayronyVonHeld/C-Logic-Lab/blob/main/docs/Compiladas-x-Interpretadas.md) |
 | **Tipagem estática** | Os tipos das variáveis são definidos e verificados durante a compilação. |
 | **Programação estruturada** | Organiza programas em funções e blocos lógicos, facilitando a manutenção. |
 | **Ponteiros e endereços** | Permite aceder e manipular diretamente endereços de memória. |
