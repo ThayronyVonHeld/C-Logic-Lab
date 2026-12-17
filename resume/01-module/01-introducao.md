@@ -112,22 +112,29 @@ Apesar de ter mais de cinco décadas, o C continua indispensável em áreas crí
 
 ## 🌍 Exemplos de Uso da Linguagem C
 
-### Onde o C Brilha
+### Onde o C é Utilizado
 
 ```mermaid
-pie
-    title Principais Contextos de Utilização
-    "Sistemas Embebidos e Firmware" : 40
-    "Sistemas Operativos e Drivers" : 35
-    "Redes, Bibliotecas e Compiladores" : 25
-
+flowchart TD
+    A["Principais Áreas de Aplicação do C"]
+    A --> B["Sistemas Operativos"]
+    A --> C["Sistemas Embebidos"]
+    A --> D["Drivers e Firmware"]
+    A --> E["Bases de Dados"]
+    A --> F["Redes e Infraestrutura"]
+    A --> G["Software de Alto Desempenho"]
 ```
 
 ### Casos de Uso Específicos
 
-* **Sistemas Embebidos e IoT** – Microcontroladores industriais, controlo automóvel, equipamentos médicos, eletrodomésticos inteligentes e sensores.
-* **Infraestrutura de Sistemas** – Núcleos (kernels) de sistemas operativos e controladores de dispositivos.
-* **Software de Alto Desempenho** – Ferramentas, compiladores e protocolos onde cada byte de memória e ciclo de CPU conta.
+- **Sistemas Operativos:** desenvolvimento de kernels e componentes fundamentais dos sistemas operativos. Exemplo: kernel do Linux.
+- **Sistemas Embebidos e IoT:** programação de microcontroladores utilizados em eletrodomésticos, automóveis, sensores, equipamentos médicos e sistemas de automação industrial.
+- **Drivers e Firmware:** desenvolvimento de componentes de software responsáveis pela comunicação entre o sistema operativo e os dispositivos de hardware, bem como pelo controlo interno de equipamentos eletrónicos.
+- **Bases de Dados:** desenvolvimento de motores de armazenamento e gestão de dados. Exemplos: SQLite e PostgreSQL.
+- **Redes e Infraestrutura:** implementação de bibliotecas de comunicação, protocolos de rede, servidores e ferramentas de infraestrutura.
+- **Software de Alto Desempenho:** desenvolvimento de bibliotecas, compiladores, ferramentas gráficas e componentes que exigem utilização eficiente do processador e da memória.
+
+**Em resumo:** C é particularmente relevante quando o software precisa de desempenho, controlo de memória, portabilidade e interação direta com os recursos do computador ou dispositivo.
 
 ---
 
