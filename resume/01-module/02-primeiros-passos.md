@@ -14,29 +14,16 @@
 
 ---
 
-## 📜 Fluxo de Construção de um Programa em C
-
-```mermaid
-flowchart LR
-    A["1. Código-fonte<br>(main.c)"] -->|"Pré-processamento<br>e Compilação"| B["2. Assembly<br>(main.s)"]
-    B -->|"Assembly"| C["3. Código-objeto<br>(main.o)"]
-    C -->|"Linker<br>(Ligação)"| D["4. Executável<br>(programa.exe)"]
-    D --> E["5. Execução<br>(SO / CPU)"]
-
-```
-
----
-
 ## 🧩 O Que é um Ambiente de Desenvolvimento?
 
 ### Ferramentas Essenciais
 
 * Um ambiente de desenvolvimento é o conjunto de ferramentas usadas para **escrever, compilar, testar e executar** programas.
 * Para desenvolver em C, precisamos principalmente de:
-* **Editor de código ou IDE**: ferramenta para escrever e organizar o código.
-* **Compilador**: transforma o código-fonte em código de máquina.
-* **Terminal**: permite executar comandos, compilar programas e interagir com o sistema operativo.
-* **Depurador (Debugger)**: permite acompanhar a execução e identificar erros.
+  * **Editor de código ou IDE**: ferramenta para escrever e organizar o código.
+  * **Compilador**: transforma o código-fonte em código de máquina.
+  * **Terminal**: permite executar comandos, compilar programas e interagir com o sistema operativo.
+  * **Depurador (Debugger)**: permite acompanhar a execução e identificar erros.
 
 
 
@@ -66,11 +53,9 @@ O compilador traduz o código escrito pelo programador para instruções que o p
 
 * **Editor de Código**: foca-se principalmente na escrita e edição do código. Um bom exemplo é o **Visual Studio Code (VS Code)**, que é leve, extensível e adquire funcionalidades de IDE através de extensões.
 * **IDE (Ambiente Integrado de Desenvolvimento)**: integra várias ferramentas num só lugar (editor, compilador, depurador e gestão de projetos). Exemplos incluem:
-* **Code::Blocks**: gratuita, focada em C/C++ e pode integrar o GCC.
-* **Visual Studio**: IDE completa da Microsoft com suporte ao MSVC.
-* **CLion**: IDE avançada da JetBrains com integração com CMake, compiladores e depuradores.
-
-
+  * **Code::Blocks**: gratuita, focada em C/C++ e pode integrar o GCC.
+  * **Visual Studio**: IDE completa da Microsoft com suporte ao MSVC.
+  * **CLion**: IDE avançada da JetBrains com integração com CMake, compiladores e depuradores.
 
 ---
 
@@ -142,6 +127,18 @@ int main(void) {
 | `.o` / `.obj` | Ficheiro de código-objeto. |
 | `.exe` | Executável do Windows. |
 
+---
+
+## 📜 Fluxo de Construção de um Programa em C
+
+```mermaid
+flowchart LR
+    A["1. Código-fonte<br>(main.c)"] -->|"Pré-processamento<br>e Compilação"| B["2. Assembly<br>(main.s)"]
+    B -->|"Assembly"| C["3. Código-objeto<br>(main.o)"]
+    C -->|"Linker<br>(Ligação)"| D["4. Executável<br>(programa.exe)"]
+    D --> E["5. Execução<br>(SO / CPU)"]
+
+```
 ---
 
 ## 🌍 Utilização do Terminal e Compilação
