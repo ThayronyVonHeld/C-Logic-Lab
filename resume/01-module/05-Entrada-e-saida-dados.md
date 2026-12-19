@@ -115,15 +115,54 @@ int main(void) {
 
 ---
 
-## 🚀 Leitura de Strings com `fgets()`
+## 🚀 Introdução ao&#x20;**`fgets()`**&#x20; - leitura de strings
 
-### Lendo Linhas Completas com Espaços
+Até agora, utilizámos `scanf()` para receber números e caracteres.
 
-Como `scanf("%s", nome)` interrompe a leitura no primeiro espaço em branco (ex: `"João Silva"` vira apenas `"João"`), a alternativa segura para texto é **`fgets()`**:
+Mas e se quisermos receber o nome completo de uma pessoa?
 
-```c
+Podemos tentar:
+
+```
+char nome[50];
+
+scanf("%s", nome);
+```
+
+Entretanto, existe um problema: `%s` interrompe a leitura quando encontra um espaço em branco.
+
+Se o utilizador introduzir:
+
+```
+João Silva
+```
+
+A variável receberá apenas:
+
+```
+João
+```
+
+Para resolver isso, podemos utilizar `fgets()`.
+
+### 💡 Como funciona&#x20;**`fgets()`**?
+
+A função `fgets()` lê uma linha de texto, incluindo espaços, até encontrar uma quebra de linha ou atingir o limite indicado.
+
+Sintaxe:
+
+```
+fgets(variavel, tamanho, stdin);
+```
+
+- `variavel`: array onde o texto será armazenado.
+- `tamanho`: quantidade máxima de caracteres a armazenar, incluindo o terminador `\0`.
+- `stdin`: origem da leitura, neste caso a entrada padrão (teclado).
+
+**Exemplo:**
+
+```
 #include <stdio.h>
-#include <string.h>
 
 int main(void) {
     char nome[50];
@@ -131,19 +170,76 @@ int main(void) {
     printf("Introduza o seu nome completo: ");
     fgets(nome, sizeof(nome), stdin);
 
-    // Remove o '\n' armazenado pelo fgets, substituindo-o por '\0'
+    printf("Olá, %s", nome);
+
+    return 0;
+}
+```
+
+Possível execução:
+
+```
+Introduza o seu nome completo: João Silva
+Olá, João Silva
+```
+O que significa&#x20;**`stdin`**?**
+
+`stdin` significa *Standard Input*, ou entrada padrão.
+
+É o fluxo de dados utilizado pelo programa para receber informações. Normalmente, corresponde ao teclado.
+
+Existem também:
+
+- `stdout` — saída padrão, normalmente o terminal.
+- `stderr` — saída de erro padrão, normalmente o terminal.
+
+Esses três fluxos fazem parte da biblioteca `stdio.h`.
+
+### 📜 O terminador&#x20;**`\0`**&#x20;e a quebra de linha
+
+Quando `fgets()` consegue ler uma linha com espaço disponível, inclui o caractere `\n` se este couber no array e, em seguida, adiciona `\0` para terminar a string.
+
+Por exemplo, a entrada:
+
+```
+João Silva
+```
+
+Pode ficar armazenada internamente assim:
+
+```
+J o ã o   S i l v a \n \0
+```
+
+Isso significa que, se utilizarmos `printf()` sem controlar a quebra de linha, podemos obter linhas adicionais inesperadas.
+
+Uma forma comum de remover o `\n` é utilizar `strcspn()` da biblioteca `string.h`:
+
+```
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nome[50];
+
+    printf("Nome: ");
+    fgets(nome, sizeof(nome), stdin);
+
     nome[strcspn(nome, "\n")] = '\0';
 
     printf("Olá, %s!\n", nome);
 
     return 0;
 }
-
 ```
 
-* **`variavel`**: array onde o texto será armazenado.
-* **`tamanho`**: limite máximo de bytes a ler, incluindo o terminador `\0`.
-* **`stdin`**: fluxo de entrada padrão (*Standard Input*, normalmente o teclado). Os outros fluxos de `<stdio.h>` são **`stdout`** (saída padrão) e **`stderr`** (saída de erro padrão).
+A expressão:
+
+```
+nome[strcspn(nome, "\n")] = '\0';
+```
+
+Encontra a posição da primeira quebra de linha e substitui-a pelo terminador da string.
 
 ---
 
