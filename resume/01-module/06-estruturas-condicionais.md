@@ -16,37 +16,74 @@
 
 ```mermaid
 flowchart TD
-    A["Início / Entrada"] --> B{"condição 1<br>(if)"}
-    B -->|"Verdadeira (!= 0)"| C["Executa bloco if"]
-    B -->|"Falsa (0)"| D{"condição 2<br>(else if)"}
-    D -->|"Verdadeira (!= 0)"| E["Executa bloco else if"]
-    D -->|"Falsa (0)"| F["Executa bloco else"]
-    C --> G["Continua o programa"]
-    E --> G
-    F --> G
+    A["Execução Sequencial"] --> B{"Avaliação da Condição<br>(Expressão inteira)"}
+    B -->|"Resultado == 0<br>(Falso)"| C["Ignora bloco if /<br>Testa else if ou entra no else"]
+    B -->|"Resultado != 0<br>(Verdadeiro)"| D["Executa bloco correspondente<br>e ignora o restante da cadeia"]
+    C --> E["Continua fluxo do programa"]
+    D --> E
 
 ```
 
 ---
 
-## 🧩 Estrutura `if`, `else if` e `else`
+## 🧩 A Lógica Booleana em C e a Estrutura `if`
 
-### Condições Verdadeiras e Falsas em C
+### Como o C Avalia Condições (`0` vs. `!= 0`)
 
-Em C, uma expressão condicional é avaliada como um número inteiro:
+Diferente de outras linguagens, o C não exige um tipo booleano estrito para tomar decisões: **toda expressão condicional é avaliada como um número inteiro**:
 
 * **`0`** representa **falso** (*false*).
-* **Qualquer valor diferente de `0`** (como `1`, `10` ou `-1`) representa **verdadeiro** (*true*).
+* **Qualquer valor diferente de `0`** (positivos ou negativos, como `1`, `10` ou `-1`) representa **verdadeiro** (*true*).
 
-### Avaliando Múltiplas Possibilidades
+```c
+if (10 > 5) {
+    printf("Verdadeiro (expressão resulta em 1)\n");
+}
+
+if (0) {
+    printf("Nunca será exibido\n");
+}
+
+if (-1) {
+    printf("Será exibido, pois -1 é diferente de zero\n");
+}
+
+```
+
+### Estrutura Simples (`if`)
+
+Permite executar um bloco de código apenas quando a condição for verdadeira; caso contrário, o bloco é simplesmente ignorado.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int idade = 20;
+
+    if (idade >= 18) {
+        printf("Maior de idade.\n");
+    }
+
+    return 0;
+}
+
+```
+
+---
+
+## 🌱 Cadeias de Decisão: `if`, `else if` e `else`
+
+### Caminhos Alternativos e Ordem de Avaliação
+
+* **`if` + `else`**: define dois caminhos mutuamente exclusivos (um para verdadeiro, outro para falso).
+* **`else if`**: encadeia múltiplas verificações em sequência. Assim que o programa encontra a **primeira condição verdadeira**, executa seu bloco e **ignora todas as seguintes**.
 
 ```c
 #include <stdio.h>
 
 int main(void) {
     int nota;
-
-    printf("Digite a nota (0 a 20): ");
+    printf("Digite a nota: ");
     scanf("%d", &nota);
 
     if (nota >= 18) {
@@ -64,98 +101,145 @@ int main(void) {
 
 ```
 
-> ⚠️ **Atenção à ordem das condições**: As expressões são avaliadas em sequência. Assim que a primeira condição verdadeira é encontrada, seu bloco é executado e todo o restante é ignorado. Se `nota >= 10` viesse antes de `nota >= 18`, uma nota `19` nunca chegaria em `"Excelente!"`.
+| Nota | Resultado | Caminho Avaliado |
+| --- | --- | --- |
+| `19` | Excelente! | Para logo na 1.ª condição (`19 >= 18`). |
+| `16` | Muito bom! | Falha em `>= 18`, entra em `>= 14` e ignora o resto. |
+| `12` | Aprovado. | Falha nas duas primeiras, entra em `>= 10`. |
+| `8` | Reprovado. | Falha em todas as condições e cai no `else`. |
+
+> ⚠️ **Cuidado com a ordem das condições**: Se você colocar `nota >= 10` antes de `nota >= 18`, uma nota `19` satisfaz logo a primeira condição e nunca alcançará `"Excelente!"`.
+
+### Validação de Intervalos
+
+Para verificar se um valor está dentro de uma faixa específica, combinamos operadores relacionais com `&&`:
+
+```c
+if (nota >= 10 && nota <= 20) {
+    printf("Nota válida.\n");
+} else {
+    printf("Nota inválida.\n");
+}
+
+```
 
 ---
 
-## 🌱 Estrutura `switch` e `case`
+## 🔄 Seleção Múltipla: `switch`, `case`, `break` e `default`
 
 ### Comparando Valores Constantes
 
-O `switch` é ideal para menus e seleções quando você precisa comparar uma mesma variável com vários valores constantes inteiros (não é usado para intervalos como `case nota >= 10:`).
+O `switch` seleciona um bloco com base no valor exato de uma expressão inteira.
+
+* **Regra dos `case`**: aceitam apenas **constantes inteiras** (números inteiros ou valores de `enum`). Não é possível escrever intervalos ou condições como `case nota >= 10:`.
+* **`default`**: opcional, mas recomendado como boa prática para tratar entradas inesperadas quando nenhum `case` corresponde.
+
+```c
+switch (dia) {
+    case 1:
+        printf("Domingo\n");
+        break;
+    case 2:
+        printf("Segunda-feira\n");
+        break;
+    // ... outros dias ...
+    default:
+        printf("Número inválido.\n");
+}
+
+```
+
+### O Efeito *Fall-Through* (Ausência de `break`)
+
+O comando `break` encerra o `switch` imediatamente. Sem ele, ocorre o ***fall-through***: assim que um `case` coincide, o C continua executando todas as instruções dos `case` seguintes até encontrar um `break` ou o fim do bloco.
+
+```c
+int numero = 1;
+switch (numero) {
+    case 1:
+        printf("Um\n");   // Executa
+    case 2:
+        printf("Dois\n"); // Também executa por falta de break!
+    case 3:
+        printf("Três\n"); // Também executa e só para aqui
+        break;
+}
+
+```
+
+---
+
+## 🚀 Operador Ternário (`? :`)
+
+### Expressões Condicionais Compactas
+
+Formado por três partes (`condicao ? valor_se_verdadeiro : valor_se_falso;`), é uma alternativa enxuta ao `if/else`, especialmente útil para **atribuir valores a variáveis**:
 
 ```c
 #include <stdio.h>
 
 int main(void) {
-    int opcao;
+    int idade = 20;
 
-    printf("1 - Iniciar | 2 - Configurações | 3 - Sair\n");
-    printf("Escolha uma opção: ");
-    scanf("%d", &opcao);
+    // Atribuição direta com base na condição
+    char *classificacao = (idade >= 18) ? "Maior de idade" : "Menor de idade";
+    printf("%s\n", classificacao);
 
-    switch (opcao) {
-        case 1:
-            printf("Iniciando o programa...\n");
-            break;
-
-        case 2:
-            printf("Abrindo configurações...\n");
-            break;
-
-        case 3:
-            printf("Saindo...\n");
-            break;
-
-        default:
-            printf("Opção inválida.\n");
-    }
+    // Também pode executar expressões diretamente
+    idade >= 18 ? printf("Acesso livre\n") : printf("Bloqueado\n");
 
     return 0;
 }
 
 ```
 
-* **`break`**: interrompe o `switch` e impede o **fall-through** (comportamento em que o C continua executando os `case` seguintes até encontrar um `break` ou o fim do bloco).
-* **`default`**: opcional, mas recomendado para tratar valores que não correspondem a nenhum `case`.
+> 💡 **Quando evitar**: Use o ternário apenas para decisões simples de uma linha. Para múltiplas instruções ou condições complexas, `if` e `else` mantêm o código muito mais legível.
 
 ---
 
-## 🔄 Operador Ternário (`? :`)
+## 📊 Expressões Compostas e Operadores Lógicos
 
-### Decisões Simples e Compactas
+### Relacionais, Lógicos e Tabelas-Verdade
 
-É chamado de ternário porque utiliza três elementos: condição, valor se verdadeiro e valor se falso.
+| Operador | Categoria | Significado | Exemplo |
+| --- | --- | --- | --- |
+| `==` / `!=` | Relacional | Igual a / Diferente de | `idade == 18`, `autorizado != 0` |
+| `>` / `<` / `>=` / `<=` | Relacional | Maior, menor, maior/menor ou igual | `saldo >= 50.0f` |
+| `&&` | Lógico (AND) | Exige que **todas** as condições sejam verdadeiras | `idade >= 18 && autorizado == 1` |
+| `||` | Lógico (OR) | Exige **pelo menos uma** condição verdadeira | `dia == 6 || dia == 7` |
+| `!` | Lógico (NOT) | Inverte o resultado lógico (`0` vira `1`; `!= 0` vira `0`) | `!autorizado` |
+
+
+### Combinando Condições e Curto-Circuito (*Short-Circuit*)
+
+Podemos agrupar expressões complexas com parênteses para deixar a prioridade explícita:
 
 ```c
-// Sintaxe: condicao ? valor_se_verdadeiro : valor_se_falso;
-int idade = 20;
-char *classificacao = (idade >= 18) ? "Maior de idade" : "Menor de idade";
-printf("%s\n", classificacao);
+// Acesso permitido se tiver >= 18 anos E saldo >= 50, OU se tiver autorização especial
+if ((idade >= 18 && saldo >= 50.0f) || autorizado == 1) {
+    printf("Acesso permitido.\n");
+}
 
 ```
 
-> 💡 **Boa prática**: Use o ternário apenas para decisões simples e atribuições diretas. Para condições complexas ou blocos com várias instruções, prefira `if` e `else`.
+> 🌐 **Curto-circuito (*short-circuit*)**: Em `&&` e `||`, o C interrompe a avaliação assim que o resultado final já está garantido pela primeira expressão. Se `idade >= 18` for falso em `idade >= 18 && autorizado == 1`, a segunda parte nem chega a ser avaliada.
 
 ---
 
-## 🚀 Combinando Condições e Operadores Lógicos
+## 🎓 Resumo para Consulta Rápida e Conceitos-Chave
 
-### Relacionais, Lógicos e Curto-Circuito
-
-| Operador | Tipo | Significado / Uso | Exemplo |
-| --- | --- | --- | --- |
-| **`==` / `!=`** | Relacional | Igual a / Diferente de | `idade == 18`, `opcao != 0` |
-| **`>` / `<` / `>=` / `<=`** | Relacional | Comparações de ordem | `nota >= 10 && nota <= 20` |
-| **`&&`** | Lógico (AND) | Verdadeiro apenas se **todas** as condições forem verdadeiras | `idade >= 18 && autorizado == 1` |
-| **`\|\|`** | Lógico (OR) | Verdadeiro se **pelo menos uma** condição for verdadeira | `dia == 6 || dia == 7` |
-| **`!`** | Lógico (NOT) | Inverte o valor lógico | `!autorizado` |
-
-> 🌐 **Curto-circuito (*short-circuit*)**: Em `&&` e `||`, o C deixa de avaliar a segunda condição se o resultado já estiver definido pela primeira (ex: se `idade >= 18` for falso no `&&`, `autorizado == 1` nem chega a ser avaliado).
-
----
-
-## 📊 Resumo para Consulta Rápida
-
-| Estrutura | Finalidade | Exemplo |
+| Estrutura / Operador | Finalidade | Exemplo |
 | --- | --- | --- |
-| **`if`** | Executa um bloco se a condição for verdadeira | `if (idade >= 18)` |
-| **`else`** | Executa um bloco se a condição do `if` for falsa | `else { ... }` |
-| **`else if`** | Avalia condições alternativas em sequência | `else if (nota >= 10)` |
-| **`switch`** | Seleciona blocos com base em um valor constante | `switch (opcao)` |
-| **`case`** | Define uma possibilidade dentro do `switch` | `case 1:` |
-| **`break`** | Interrompe o `switch` (evita *fall-through*) | `break;` |
-| **`default`** | Caso padrão quando nenhum `case` corresponde | `default:` |
-| **`? :`** | Operador condicional ternário | `idade >= 18 ? "Sim" : "Não"` |
+| `if` / `else if` / `else` | Decisões sequenciais e faixas de valores | `if (nota >= 10) { ... } else { ... }` |
+| `switch` / `case` | Seleção direta por constantes inteiras | `switch (opcao) { case 1: ... }` |
+| `break` / `default` | Encerra o `switch` / trata casos não previstos | `break;` / `default:` |
+| `? :` | Operador condicional ternário | `idade >= 18 ? "Sim" : "Não"` |
+| `&&` / `||` / `!` | Combinação e negação lógica (com curto-circuito) | `idade >= 18 && !bloqueado` |
+
+**Pontos essenciais para memorizar:**
+
+* Em C, `0` é falso e qualquer valor diferente de zero é verdadeiro.
+* Numa cadeia `if / else if / else`, apenas o **primeiro** bloco verdadeiro é executado.
+* O `switch` não avalia intervalos (`>` ou `<`), apenas constantes inteiras, e exige `break` para evitar o *fall-through*.
 
 ---

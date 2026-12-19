@@ -54,13 +54,15 @@
 ## 📈 Exercícios de Fixação
 
 1. **[Fácil] Verificador de maioridade**: solicite a idade do usuário e informe se é maior ou menor de idade usando `if` e `else`.
-2. **[Fácil] Número positivo, negativo ou zero**: receba um inteiro e identifique o sinal usando `if`, `else if` e `else`.
+2. **[Fácil] Número positivo, negativo ou zero**: receba um inteiro e identifique se é positivo, negativo ou zero usando `if`, `else if` e `else`.
 3. **[Fácil] Par ou ímpar**: receba um inteiro e verifique se é par ou ímpar usando o operador `%`.
 4. **[Médio] Classificação de notas**: receba uma nota de 0 a 20 e classifique em Excelente (18–20), Muito bom (14–17), Aprovado (10–13) ou Reprovado (0–9), validando valores fora do intervalo.
-5. **[Médio] Calculadora com `switch`**: receba dois números e a operação (1 - soma, 2 - subtração, 3 - multiplicação, 4 - divisão), tratando a divisão por zero.
+5. **[Médio] Calculadora com `switch`**: receba dois números e uma opção (1 - soma, 2 - subtração, 3 - multiplicação, 4 - divisão), tratando a divisão por zero.
 6. **[Médio] Validação de acesso**: solicite idade e autorização (`0` ou `1`). Permita o acesso apenas se `idade >= 18` e `autorizado == 1`.
 7. **[Médio] Maior entre três números**: receba três inteiros e identifique o maior, considerando também a possibilidade de números iguais.
-8. **[Fácil] Classificação com operador ternário**: receba a idade e use `? :` para atribuir a uma variável a mensagem de maior ou menor de idade.
+8. **[Fácil] Classificação com operador ternário**: receba a idade e use `? :` para atribuir a uma variável a mensagem indicando se é maior ou menor de idade.
+
+---
 
 ---
 

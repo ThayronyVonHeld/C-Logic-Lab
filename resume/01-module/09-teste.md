@@ -1,284 +1,166 @@
-# 📚 Resumo 06 - Estruturas condicionais
+# 📚 Resumo 07 - Estruturas de repetição
 
 ---
 
 ## 🎯 Objetivos da Aula
 
-* Compreender como romper o fluxo puramente sequencial para permitir que programas tomem decisões
-* Dominar o funcionamento lógico do C (onde `0` é falso e qualquer valor `!= 0` é verdadeiro)
-* Aplicar as estruturas `if`, `else if` e `else`, respeitando a ordem de avaliação e a validação de intervalos
-* Utilizar `switch` e `case` com constantes inteiras, dominando o papel de `break` (prevenção de *fall-through*) e `default`
-* Empregar o operador ternário (`? :`) para decisões e atribuições simples
-* Combinar operadores relacionais e lógicos (`&&`, `||`, `!`), aproveitando a avaliação de curto-circuito (*short-circuit*)
-* Consolidar a teoria em programas práticos de validação, paridade e menus interativos
+* Compreender como as estruturas de repetição (*loops*) permitem executar blocos de código múltiplas vezes sem duplicação
+* Dominar o funcionamento e a escolha adequada entre `for`, `while` e `do-while`
+* Utilizar **contadores** e **acumuladores** (incluindo *casting* para cálculo de médias)
+* Controlar a execução interna dos ciclos com `break` e `continue`, evitando armadilhas de loop infinito
+* Compreender **loops aninhados** e o cálculo total de execuções
+* Aprender a percorrer, somar e buscar valores em **arrays** usando índices e ciclos
+* Identificar condições de parada e criar ou interromper **loops infinitos** com segurança
 
 ---
 
-## 📜 Fluxo de Decisão Condicional
+## 📜 Fluxo de Execução das Estruturas de Repetição
 
 ```mermaid
-flowchart TD
-    A["Execução Sequencial"] --> B{"Avaliação da Condição<br>(Expressão inteira)"}
-    B -->|"Resultado == 0<br>(Falso)"| C["Ignora bloco if /<br>Testa else if ou entra no else"]
-    B -->|"Resultado != 0<br>(Verdadeiro)"| D["Executa bloco correspondente<br>e ignora o restante da cadeia"]
-    C --> E["Continua fluxo do programa"]
-    D --> E
+flowchart LR
+    A["for<br>(qtd. conhecida)"] --> D["Avalia condição ANTES<br>(pode rodar 0 vezes)"]
+    B["while<br>(condição variável)"] --> D
+    C["do-while<br>(execução garantida)"] --> E["Executa bloco PRIMEIRO<br>e avalia condição DEPOIS"]
 
 ```
 
 ---
 
-## 🧩 A Lógica Booleana em C e a Estrutura `if`
+## 🧩 Estrutura `for`
 
-### Como o C Avalia Condições (`0` vs. `!= 0`)
+### Repetições Controladas (Quantidade Conhecida)
 
-Diferente de outras linguagens, o C não exige um tipo booleano estrito para tomar decisões: **toda expressão condicional é avaliada como um número inteiro**:
-
-* **`0`** representa **falso** (*false*).
-* **Qualquer valor diferente de `0`** (positivos ou negativos, como `1`, `10` ou `-1`) representa **verdadeiro** (*true*).
+Ideal quando sabemos antecipadamente quantas vezes o bloco deve repetir. Reúne três partes: **inicialização** (valor inicial do contador), **condição** (critério de continuidade) e **atualização** (alteração após cada repetição).
 
 ```c
-if (10 > 5) {
-    printf("Verdadeiro (expressão resulta em 1)\n");
+// Crescente: 1 a 5
+for (int i = 1; i <= 5; i++) {
+    printf("%d\n", i);
 }
 
-if (0) {
-    printf("Nunca será exibido\n");
-}
-
-if (-1) {
-    printf("Será exibido, pois -1 é diferente de zero\n");
-}
+// Decrescente (10 a 1) e saltos (0 a 20 de 5 em 5)
+for (int i = 10; i >= 1; i--) { /* ... */ }
+for (int i = 0; i <= 20; i += 5) { /* ... */ }
 
 ```
 
-### Estrutura Simples (`if`)
-
-Permite executar um bloco de código apenas quando a condição for verdadeira; caso contrário, o bloco é simplesmente ignorado.
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int idade = 20;
-
-    if (idade >= 18) {
-        printf("Maior de idade.\n");
-    }
-
-    return 0;
-}
-
-```
+* **Omissão de partes**: qualquer uma das três partes pode ser omitida (ex: `int i = 1; for (; i <= 5;) { printf("%d\n", i); i++; }`), e omitir a condição (`for (;;)`) cria um loop infinito.
 
 ---
 
-## 🌱 Cadeias de Decisão: `if`, `else if` e `else`
+## 🌱 Estruturas `while` e `do-while`
 
-### Caminhos Alternativos e Ordem de Avaliação
+### Repetições Baseadas em Condição
 
-* **`if` + `else`**: define dois caminhos mutuamente exclusivos (um para verdadeiro, outro para falso).
-* **`else if`**: encadeia múltiplas verificações em sequência. Assim que o programa encontra a **primeira condição verdadeira**, executa seu bloco e **ignora todas as seguintes**.
+* **`while`**: avalia a condição **antes** de executar o bloco (pode não rodar nenhuma vez se a condição já iniciar falsa). Ideal quando não sabemos quantas tentativas serão necessárias (ex: validar uma senha).
+* **`do-while`**: executa o bloco **pelo menos uma vez** e verifica a condição somente no final (**o `;` após `while (condicao);` é obrigatório**). Muito usado em menus interativos.
 
 ```c
-#include <stdio.h>
+// Diferença na prática quando numero = 10 e condição é (numero < 5):
+while (numero < 5) { printf("Não executa\n"); }
 
-int main(void) {
-    int nota;
-    printf("Digite a nota: ");
-    scanf("%d", &nota);
-
-    if (nota >= 18) {
-        printf("Excelente!\n");
-    } else if (nota >= 14) {
-        printf("Muito bom!\n");
-    } else if (nota >= 10) {
-        printf("Aprovado.\n");
-    } else {
-        printf("Reprovado.\n");
-    }
-
-    return 0;
-}
+do {
+    printf("Executa pelo menos uma vez!\n");
+} while (numero < 5);
 
 ```
 
-| Nota | Resultado | Caminho Avaliado |
-| --- | --- | --- |
-| `19` | Excelente! | Para logo na 1.ª condição (`19 >= 18`). |
-| `16` | Muito bom! | Falha em `>= 18`, entra em `>= 14` e ignora o resto. |
-| `12` | Aprovado. | Falha nas duas primeiras, entra em `>= 10`. |
-| `8` | Reprovado. | Falha em todas as condições e cai no `else`. |
-
-> ⚠️ **Cuidado com a ordem das condições**: Se você colocar `nota >= 10` antes de `nota >= 18`, uma nota `19` satisfaz logo a primeira condição e nunca alcançará `"Excelente!"`.
-
-### Validação de Intervalos
-
-Para verificar se um valor está dentro de uma faixa específica, combinamos operadores relacionais com `&&`:
-
-```c
-if (nota >= 10 && nota <= 20) {
-    printf("Nota válida.\n");
-} else {
-    printf("Nota inválida.\n");
-}
-
-```
-
----
-
-## 🔄 Seleção Múltipla: `switch`, `case`, `break` e `default`
-
-### Comparando Valores Constantes
-
-O `switch` seleciona um bloco com base no valor exato de uma expressão inteira.
-
-* **Regra dos `case`**: aceitam apenas **constantes inteiras** (números inteiros ou valores de `enum`). Não é possível escrever intervalos ou condições como `case nota >= 10:`.
-* **`default`**: opcional, mas recomendado como boa prática para tratar entradas inesperadas quando nenhum `case` corresponde.
-
-```c
-switch (dia) {
-    case 1:
-        printf("Domingo\n");
-        break;
-    case 2:
-        printf("Segunda-feira\n");
-        break;
-    // ... outros dias ...
-    default:
-        printf("Número inválido.\n");
-}
-
-```
-
-### O Efeito *Fall-Through* (Ausência de `break`)
-
-O comando `break` encerra o `switch` imediatamente. Sem ele, ocorre o ***fall-through***: assim que um `case` coincide, o C continua executando todas as instruções dos `case` seguintes até encontrar um `break` ou o fim do bloco.
-
-```c
-int numero = 1;
-switch (numero) {
-    case 1:
-        printf("Um\n");   // Executa
-    case 2:
-        printf("Dois\n"); // Também executa por falta de break!
-    case 3:
-        printf("Três\n"); // Também executa e só para aqui
-        break;
-}
-
-```
-
----
-
-## 🚀 Operador Ternário (`? :`)
-
-### Expressões Condicionais Compactas
-
-Formado por três partes (`condicao ? valor_se_verdadeiro : valor_se_falso;`), é uma alternativa enxuta ao `if/else`, especialmente útil para **atribuir valores a variáveis**:
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int idade = 20;
-
-    // Atribuição direta com base na condição
-    char *classificacao = (idade >= 18) ? "Maior de idade" : "Menor de idade";
-    printf("%s\n", classificacao);
-
-    // Também pode executar expressões diretamente
-    idade >= 18 ? printf("Acesso livre\n") : printf("Bloqueado\n");
-
-    return 0;
-}
-
-```
-
-> 💡 **Quando evitar**: Use o ternário apenas para decisões simples de uma linha. Para múltiplas instruções ou condições complexas, `if` e `else` mantêm o código muito mais legível.
-
----
-
-## 📊 Expressões Compostas e Operadores Lógicos
-
-### Relacionais, Lógicos e Tabelas-Verdade
-
-| Operador | Categoria | Significado | Exemplo |
+| Característica | `for` | `while` | `do-while` |
 | --- | --- | --- | --- |
-| `==` / `!=` | Relacional | Igual a / Diferente de | `idade == 18`, `autorizado != 0` |
-| `>` / `<` / `>=` / `<=` | Relacional | Maior, menor, maior/menor ou igual | `saldo >= 50.0f` |
-| `&&` | Lógico (AND) | Exige que **todas** as condições sejam verdadeiras | `idade >= 18 && autorizado == 1` |
-| `||` | Lógico (OR) | Exige **pelo menos uma** condição verdadeira | `dia == 6 || dia == 7` |
-| `!` | Lógico (NOT) | Inverte o resultado lógico (`0` vira `1`; `!= 0` vira `0`) | `!autorizado` |
-
-| `A` | `B` | `A && B` | `A || B` | `A` | `!A` |
-| --- | --- | --- | --- | --- | --- |
-| `0` | `0` | `0` | `0` | `0` | `1` |
-| `0` | `1` | `0` | `1` | `1` | `0` |
-| `1` | `0` | `0` | `1` | — | — |
-| `1` | `1` | `1` | `1` | — | — |
-
-### Combinando Condições e Curto-Circuito (*Short-Circuit*)
-
-Podemos agrupar expressões complexas com parênteses para deixar a prioridade explícita:
-
-```c
-// Acesso permitido se tiver >= 18 anos E saldo >= 50, OU se tiver autorização especial
-if ((idade >= 18 && saldo >= 50.0f) || autorizado == 1) {
-    printf("Acesso permitido.\n");
-}
-
-```
-
-> 🌐 **Curto-circuito (*short-circuit*)**: Em `&&` e `||`, o C interrompe a avaliação assim que o resultado final já está garantido pela primeira expressão. Se `idade >= 18` for falso em `idade >= 18 && autorizado == 1`, a segunda parte nem chega a ser avaliada.
+| **Verifica condição antes?** | Sim | Sim | Não |
+| **Executa pelo menos uma vez?** | Não | Não | Sim |
+| **Inicialização e atualização na estrutura?** | Sim | Não | Não |
+| **Indicado para** | Repetições conhecidas | Condições variáveis | Menus e validações |
 
 ---
 
-## 💻 Aplicações Práticas em C
+## 🔄 Contadores e Acumuladores
 
-### 1. Sinal do Número (Positivo, Negativo ou Zero)
+### Registrando Quantidades e Somas Progressivas
+
+* **Contador**: registra *quantas vezes* uma operação ocorre (`contador++`, `contador--`, `contador += 2`).
+* **Acumulador**: armazena progressivamente o *resultado* de operações, como uma soma (`soma += numero;`).
 
 ```c
-if (numero > 0) {
-    printf("Número positivo.\n");
-} else if (numero < 0) {
-    printf("Número negativo.\n");
-} else {
-    printf("O número é zero.\n");
+int numero, soma = 0, contador = 0;
+
+for (int i = 1; i <= 5; i++) {
+    scanf("%d", &numero);
+    soma += numero; // acumula os valores
+    contador++;     // conta as entradas
+}
+
+float media = (float)soma / contador; // casting garante precisão decimal
+
+```
+
+---
+
+## 🚀 Controle de Fluxo: `break` e `continue`
+
+### Interrompendo ou Saltando Iterações
+
+| Instrução | Comportamento | Atenção |
+| --- | --- | --- |
+| **`break`** | Encerra imediatamente o loop (ou `switch`) **mais interno**. | Útil para sair de loops infinitos intencionais. |
+| **`continue`** | Pula o restante da repetição atual e avança para a próxima. | No `for`, vai para a atualização; no `while`/`do-while`, vai direto para a condição (atualize o contador *antes* do `continue` para não travar em loop infinito). |
+
+```c
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue; // pula o 3 (exibe 1, 2, 4, 5)
+    if (i == 5) break;    // para antes de exibir o 5
+    printf("%d\n", i);
 }
 
 ```
 
-### 2. Paridade com Módulo (`%`) e Validação de Faixa
+---
+
+## 📊 Loops Aninhados e Percorrendo Arrays
+
+### Ciclos Dentro de Ciclos
+
+Um **loop aninhado** (*nested loop*) coloca um ciclo dentro de outro (usado em matrizes, tabelas, padrões e ordenação). O total de execuções do bloco interno é o **produto** das repetições (ex: externo `4x` e interno `3x` = $4 \times 3 = 12$ execuções).
 
 ```c
-// Par ou ímpar
-if (numero % 2 == 0) {
-    printf("Número par.\n");
-} else {
-    printf("Número ímpar.\n");
-}
-
-// Validação de faixa (0 a 20)
-if (nota < 0 || nota > 20) {
-    printf("Nota inválida.\n");
-} else if (nota >= 10) {
-    printf("Aprovado.\n");
-} else {
-    printf("Reprovado.\n");
+// Triângulo de asteriscos: i controla linhas, j controla colunas
+for (int i = 1; i <= 5; i++) {
+    for (int j = 1; j <= i; j++) {
+        printf("* ");
+    }
+    printf("\n");
 }
 
 ```
 
-### 3. Menu de Opções com `switch`
+### Percorrendo Arrays com `for`
+
+Um array armazena elementos do mesmo tipo em sequência, com **indexação iniciando em `0`** (para `int numeros[5]`, os índices válidos vão de `0` a `4`; acessar `numeros[5]` é inválido).
 
 ```c
-switch (opcao) {
-    case 1: printf("Iniciando o programa...\n"); break;
-    case 2: printf("Abrindo configurações...\n"); break;
-    case 3: printf("Versão 1.0\n"); break;
-    case 4: printf("Saindo...\n"); break;
-    default: printf("Opção inválida.\n");
+int numeros[5] = {12, 45, 7, 89, 23};
+int soma = 0, maior = numeros[0];
+
+for (int i = 0; i < 5; i++) {
+    soma += numeros[i];
+    if (numeros[i] > maior) maior = numeros[i];
+}
+
+```
+
+---
+
+## 🔄 Condições de Parada e Loops Infinitos
+
+### Acidentais vs. Intencionais
+
+* **Loop infinito acidental**: ocorre quando a condição de parada nunca é alcançada (ex: esquecer `contador++` dentro de um `while (contador <= 5)`).
+* **Loop infinito intencional**: criado com `while (1)` ou `for (;;)` para sistemas contínuos (como leitura de sensores ou menus), sendo encerrado por uma condição interna com `break`.
+
+```c
+while (1) {
+    scanf("%d", &opcao);
+    if (opcao == 0) break; // condição de parada explícita
 }
 
 ```
@@ -287,37 +169,35 @@ switch (opcao) {
 
 ## 🎓 Resumo para Consulta Rápida e Conceitos-Chave
 
-| Estrutura / Operador | Finalidade | Exemplo |
+| Conceito | Finalidade | Exemplo |
 | --- | --- | --- |
-| `if` / `else if` / `else` | Decisões sequenciais e faixas de valores | `if (nota >= 10) { ... } else { ... }` |
-| `switch` / `case` | Seleção direta por constantes inteiras | `switch (opcao) { case 1: ... }` |
-| `break` / `default` | Encerra o `switch` / trata casos não previstos | `break;` / `default:` |
-| `? :` | Operador condicional ternário | `idade >= 18 ? "Sim" : "Não"` |
-| `&&` / `||` / `!` | Combinação e negação lógica (com curto-circuito) | `idade >= 18 && !bloqueado` |
+| `for` / `while` / `do-while` | Estruturas de repetição (controlada, condicional, pós-testada) | `for (int i=0; i<5; i++)` |
+| Contador / Acumulador | Registra quantidade / soma progressiva | `contador++;` / `soma += n;` |
+| `break` / `continue` | Encerra o ciclo / pula a iteração atual | `break;` / `continue;` |
+| Loop aninhado / infinito | Ciclo dentro de ciclo / ciclo sem parada automática | `for` no `for` / `while (1)` |
 
 **Pontos essenciais para memorizar:**
 
-* Em C, `0` é falso e qualquer valor diferente de zero é verdadeiro.
-* Numa cadeia `if / else if / else`, apenas o **primeiro** bloco verdadeiro é executado.
-* O `switch` não avalia intervalos (`>` ou `<`), apenas constantes inteiras, e exige `break` para evitar o *fall-through*.
+* `for` é ideal para quantidade conhecida; `while` testa antes; `do-while` executa ao menos uma vez e exige `;` no final.
+* Sempre atualize as variáveis de controle corretamente (especialmente antes de um `continue` no `while`) e respeite os limites de índice dos arrays (`0` até `tamanho - 1`).
 
 ---
 
 ## 📈 Exercícios de Fixação
 
-1. **[Fácil] Verificador de maioridade**: solicite a idade do usuário e informe se é maior ou menor de idade usando `if` e `else`.
-2. **[Fácil] Número positivo, negativo ou zero**: receba um inteiro e identifique se é positivo, negativo ou zero usando `if`, `else if` e `else`.
-3. **[Fácil] Par ou ímpar**: receba um inteiro e verifique se é par ou ímpar usando o operador `%`.
-4. **[Médio] Classificação de notas**: receba uma nota de 0 a 20 e classifique em Excelente (18–20), Muito bom (14–17), Aprovado (10–13) ou Reprovado (0–9), validando valores fora do intervalo.
-5. **[Médio] Calculadora com `switch`**: receba dois números e uma opção (1 - soma, 2 - subtração, 3 - multiplicação, 4 - divisão), tratando a divisão por zero.
-6. **[Médio] Validação de acesso**: solicite idade e autorização (`0` ou `1`). Permita o acesso apenas se `idade >= 18` e `autorizado == 1`.
-7. **[Médio] Maior entre três números**: receba três inteiros e identifique o maior, considerando também a possibilidade de números iguais.
-8. **[Fácil] Classificação com operador ternário**: receba a idade e use `? :` para atribuir a uma variável a mensagem indicando se é maior ou menor de idade.
+1. **[Fácil] Contagem crescente e decrescente**: use `for` para exibir de 1 a 20 e depois de 20 a 1.
+2. **[Fácil] Tabuada**: solicite um número e exiba sua tabuada de 1 até 10.
+3. **[Fácil] Soma de números**: some todos os números de 1 até 100 usando um ciclo.
+4. **[Fácil] Validação de entrada**: peça um número entre 1 e 10 repetidamente enquanto estiver fora do intervalo.
+5. **[Médio] Média de notas**: solicite 5 notas, acumule e exiba a média final e a quantidade lida.
+6. **[Médio] Identificar números pares**: leia 10 inteiros e conte quantos são pares e quantos são ímpares.
+7. **[Médio] Menu interativo**: crie um menu (*Iniciar*, *Informações*, *Sair*) com `do-while` até escolher *Sair*.
+8. **[Médio] Padrão de asteriscos**: use loops aninhados para desenhar um triângulo de asteriscos com 5 linhas.
+9. **[Médio] Processamento de array**: crie um array com 10 inteiros e calcule soma, média, maior e menor valor.
+10. **[Desafio] Sistema de monitoramento**: leia valores de um sensor continuamente até o usuário digitar `-1`, exibindo a quantidade de leituras e a média (sem incluir `-1` no cálculo).
 
 ---
 
-### 💎 Curiosidade Final
+### 💡 Dica Final
 
-Para nunca mais esquecer como o C trata condições numéricas e o *fall-through* do `switch`, pense nesta analogia:
-
-> "Em C, o `if` funciona como um detector de energia: `0` significa 'desligado' (falso), e qualquer outra carga (`1`, `42`, `-5`) significa 'ligado' (verdadeiro). Já o `switch` é como um trem expresso que salta direto para a estação escolhida (`case`): se você não puxar o freio (`break`), o trem não para naquela estação e continua atravessando todas as plataformas seguintes até o fim da linha!"
+> **Escolha o loop certo logo na leitura do problema:** se você já sabe *quantas vezes* vai repetir (ou vai percorrer um array do início ao fim), vá direto de **`for`**. Se a repetição depende de um evento externo sem número fixo de tentativas, use **`while`**. E se precisar exibir algo *antes* de testar a resposta (como um menu), use **`do-while`** — e nunca se esqueça do ponto e vírgula no final!
