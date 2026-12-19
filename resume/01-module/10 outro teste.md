@@ -14,11 +14,9 @@
 
 ## 🌱 Introdução
 
-Este resumo tem como objetivo aprender a como organizar informações de forma mais estruturada, criar tipos de dados personalizados e dividir um programa em vários ficheiros.
+> Neste módulo aprendemos a organizar informação de forma estruturada, criar tipos de dados personalizados e dividir um programa em vários ficheiros.
 
-Até agora, trabalhámos principalmente com variáveis individuais, como int, float e char. Entretanto, em programas maiores, é comum precisarmos de representar entidades que possuem várias características.
-
-Por exemplo, um equipamento eletrónico pode ter nome, código, tensão e corrente. Em vez de criar várias variáveis independentes, podemos agrupá-las numa estrutura utilizando struct.
+Até agora trabalhámos com variáveis individuais (`int`, `float`, `char`). Em programas maiores, precisamos de representar entidades com várias características — e é aqui que entram as `struct`.
 
 ---
 
