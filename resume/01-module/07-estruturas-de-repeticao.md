@@ -5,21 +5,21 @@
 ## 🎯 Objetivos da Aula
 
 * Compreender como as estruturas de repetição (*loops*) evitam a duplicação de código
-* Dominar o uso de `for`, `while` e `do-while`, sabendo escolher a ideal para cada situação
-* Utilizar corretamente **contadores** e **acumuladores** dentro de ciclos
-* Controlar o fluxo de repetição com `break` e `continue`
-* Entender o funcionamento de **loops aninhados** e como percorrer **arrays** com índices
-* Identificar condições de parada e evitar **loops infinitos** acidentais
+* Dominar o funcionamento e a escolha adequada entre `for`, `while` e `do-while`
+* Utilizar **contadores** e **acumuladores** dentro de ciclos
+* Controlar o fluxo interno das repetições com `break` e `continue`
+* Compreender **loops aninhados** e como percorrer **arrays** com índices
+* Identificar condições de parada e lidar com **loops infinitos** com segurança
 
 ---
 
-## 📜 Fluxo de Comparação dos Loops
+## 📜 Fluxo de Execução das Estruturas de Repetição
 
 ```mermaid
 flowchart LR
-    A["for<br>(qtd. conhecida)"] --> D["Verifica condição<br>antes de executar"]
+    A["for<br>(qtd. conhecida)"] --> D["Avalia condição ANTES<br>(pode rodar 0 vezes)"]
     B["while<br>(condição variável)"] --> D
-    C["do-while<br>(executa ao menos 1x)"] --> E["Executa o bloco primeiro<br>e verifica depois"]
+    C["do-while<br>(execução garantida)"] --> E["Executa bloco PRIMEIRO<br>e avalia condição DEPOIS"]
 
 ```
 
@@ -27,52 +27,44 @@ flowchart LR
 
 ## 🧩 Estrutura `for`
 
-### Repetições com Quantidade Conhecida
+### Repetições Controladas (Quantidade Conhecida)
 
-A estrutura `for` reúne inicialização, condição e atualização em um só lugar — ideal quando você sabe antecipadamente quantas vezes o bloco deve repetir.
+A estrutura `for` reúne **inicialização**, **condição** e **atualização** em um só lugar, ideal quando você sabe antecipadamente quantas vezes o bloco deve repetir.
 
 ```c
-#include <stdio.h>
-
-int main(void) {
-    // Sintaxe: for (inicializacao; condicao; atualizacao)
-    for (int i = 1; i <= 5; i++) {
-        printf("%d\n", i);
-    }
-    return 0;
+// Crescente: 1 a 5
+for (int i = 1; i <= 5; i++) {
+    printf("%d\n", i);
 }
+
+// Variações: decrescente e saltos
+for (int i = 10; i >= 1; i--) { printf("%d\n", i); }
+for (int i = 0; i <= 20; i += 5) { printf("%d\n", i); }
 
 ```
 
-* **Variações comuns**:
-* **Decrescente**: `for (int i = 10; i >= 1; i--)`
-* **De dois em dois**: `for (int i = 0; i <= 10; i += 2)`
-* **De cinco em cinco**: `for (int i = 0; i <= 20; i += 5)`
-
-
-* **Omitindo partes**: é possível deixar partes vazias (ex: `for (; i <= 5; )` ou `for (;;)` para um loop infinito).
+* **Omissão de partes**: qualquer parte pode ficar vazia (ex: `int i = 1; for (; i <= 5;) { printf("%d\n", i); i++; }`), e omitir a condição (`for (;;)`) gera um loop infinito.
 
 ---
 
-## 🌱 Estrutura `while` e `do-while`
+## 🌱 Estruturas `while` e `do-while`
 
 ### Repetições Baseadas em Condição
 
 * **`while`**: verifica a condição **antes** de executar. Se a condição já for falsa no início, o bloco não roda nenhuma vez. Ótimo para validações onde não sabemos quantas tentativas o usuário fará.
 
 ```c
-// Exemplo while
- int contador = 1; 
- while (contador <= 3) { 
-        printf("Volta %d\n", contador);
-        contador++;
- }
+int contador = 1;
+while (contador <= 3) {
+    printf("Volta %d\n", contador);
+    contador++;
+}
+
 ```
 
-* **`do-while`**: executa o bloco **pelo menos uma vez** e só verifica a condição no final. **O ponto e vírgula (`;`) após o `while (condicao);` é obrigatório.** Muito usado em menus interativos.
+* **`do-while`**: executa o bloco **pelo menos uma vez** e só verifica a condição no final. **O ponto e vírgula (`;`) após `while (condicao);` é obrigatório.** Muito usado em menus interativos.
 
 ```c
-// Exemplo de menu com do-while
 int opcao;
 do {
     printf("1 - Iniciar | 2 - Configurações | 3 - Sair\n");
@@ -85,8 +77,7 @@ do {
 | --- | --- | --- | --- |
 | **Verifica condição antes?** | Sim | Sim | Não |
 | **Executa pelo menos uma vez?** | Não | Não | Sim |
-| **Inicialização na estrutura?** | Sim | Não | Não |
-| **Atualização na estrutura?** | Sim | Não | Não |
+| **Inicialização e atualização na estrutura?** | Sim | Não | Não |
 | **Indicado para** | Repetições conhecidas | Condições variáveis | Menus e validações |
 
 ---
@@ -95,8 +86,8 @@ do {
 
 ### Registrando Quantidades e Somas
 
-* **Contador**: registra *quantas vezes* uma operação acontece (ex: `contador++`).
-* **Acumulador**: armazena progressivamente o *resultado* de uma operação, geralmente uma soma (ex: `soma += numero;`).
+* **Contador**: registra *quantas vezes* uma operação acontece (`contador++`, `contador--`, `contador += 2`).
+* **Acumulador**: armazena progressivamente o *resultado* de uma operação, geralmente uma soma (`soma += numero;`).
 
 ```c
 int numero, soma = 0, contador = 0;
@@ -107,7 +98,7 @@ for (int i = 1; i <= 5; i++) {
     contador++;     // contador
 }
 
-float media = (float)soma / contador; // casting para manter casas decimais
+float media = (float)soma / contador; // casting garante casas decimais
 
 ```
 
@@ -115,12 +106,21 @@ float media = (float)soma / contador; // casting para manter casas decimais
 
 ## 🚀 Controle de Fluxo: `break` e `continue`
 
-### Alterando o Comportamento do Loop
+### Interrompendo ou Saltando Iterações
 
 | Instrução | Comportamento | Atenção |
 | --- | --- | --- |
-| **`break`** | **Encerra** completamente o loop mais interno em execução. | Também usado para sair de loops infinitos intencionais (`while (1)`). |
-| **`continue`** | **Pula** o restante da iteração atual e avança para a próxima. | No `while`/`do-while`, atualize a variável de controle *antes* do `continue` para evitar loop infinito. |
+| **`break`** | Encerra imediatamente o ciclo (ou `switch`) **mais interno**. | Também usado para sair de loops infinitos intencionais. |
+| **`continue`** | Pula o restante da repetição atual e avança para a próxima. | No `for`, vai para a atualização; no `while`/`do-while`, vai direto para a condição (atualize o contador *antes* do `continue` para não gerar loop infinito). |
+
+```c
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue; // pula o 3 (exibe 1, 2, 4, 5)
+    if (i == 5) break;    // encerra antes de exibir o 5
+    printf("%d\n", i);
+}
+
+```
 
 ---
 
@@ -128,7 +128,7 @@ float media = (float)soma / contador; // casting para manter casas decimais
 
 ### Ciclos Dentro de Ciclos
 
-Um **loop aninhado** (*nested loop*) coloca uma estrutura de repetição dentro de outra — muito usado em matrizes, tabelas, padrões e algoritmos de ordenação.
+Um **loop aninhado** (*nested loop*) coloca uma estrutura de repetição dentro de outra muito usado em matrizes, tabelas, padrões e algoritmos de ordenação.
 
 ```c
 // Triângulo de asteriscos: i controla as linhas, j controla as colunas
@@ -141,11 +141,11 @@ for (int i = 1; i <= 5; i++) {
 
 ```
 
-* **Total de repetições**: o bloco interno executa o produto das repetições (ex: um loop de `4` com um interno de `3` executa `4 × 3 = 12` vezes).
+* **Total de repetições**: o bloco interno executa o produto das repetições (ex: um loop de `4` com um interno de `3` executa $4 \times 3 = 12$ vezes).
 
 ### Percorrendo Arrays com `for`
 
-Em C, a indexação de arrays começa sempre em **0**.
+Em C, a indexação de arrays começa sempre em **`0`**.
 
 ```c
 int numeros[5] = {12, 45, 7, 89, 23};
@@ -168,26 +168,39 @@ printf("Maior valor: %d\n", maior);
 
 ### Evitando Travamentos e Usando `while (1)`
 
-* Um **loop infinito** ocorre quando a condição de parada nunca é atingida (geralmente por esquecer de atualizar o contador).
-* Quando criado **intencionalmente** (ex: `while (1)` ou `for (;;)` para monitorar sensores ou manter um menu ativo), deve prever uma saída com `break` quando necessário.
+* **Loop infinito acidental**: acontece quando a condição de parada nunca é alcançada (ex: esquecer `contador++` dentro de um `while (contador <= 5)`).
+* **Loop infinito intencional**: criado com `while (1)` ou `for (;;)` para sistemas contínuos (como leitura de sensores ou menus), sendo encerrado por uma condição interna com `break`.
+
+```c
+while (1) {
+    scanf("%d", &opcao);
+    if (opcao == 0) break; // saída explícita do ciclo
+}
+
+```
 
 ---
 
-## 📊  Resumo para consulta rápida
+## 📊 Resumo para Consulta Rápida
 
 | Conceito | Finalidade | Exemplo |
 | --- | --- | --- |
-| `for` | Repetição controlada | `for (int i=0; i<5; i++)` |
+| `for` | Repetição controlada | `for (int i = 0; i < 5; i++)` |
 | `while` | Repetição enquanto uma condição for verdadeira | `while (i < 5)` |
 | `do-while` | Executa antes de verificar a condição | `do { ... } while (i < 5);` |
 | `i++` | Incrementa uma unidade | `i++;` |
 | `i--` | Decrementa uma unidade | `i--;` |
 | `i += 2` | Incrementa duas unidades | `i += 2;` |
-| Contador | Regista quantidade de repetições | `contador++;` |
+| Contador | Registra quantidade de repetições | `contador++;` |
 | Acumulador | Soma ou acumula valores | `soma += numero;` |
 | `break` | Termina o ciclo | `break;` |
 | `continue` | Salta a repetição atual | `continue;` |
 | Loop aninhado | Ciclo dentro de outro ciclo | `for` dentro de `for` |
 | Loop infinito | Ciclo sem condição de término alcançável | `while (1)` |
 
+
 ---
+
+### 💡 Dica Final
+
+> Quantidade fixa ou arrays? Use **`for`**. Condição imprevisível? Use **`while`**. Precisa rodar antes de testar (como um menu)? Use **`do-while`** e nunca esqueça o `;` no final!

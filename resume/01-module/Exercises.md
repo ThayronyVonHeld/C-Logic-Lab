@@ -64,8 +64,6 @@
 
 ---
 
----
-
 # 📚 Resumo 07 - Estruturas de repetição
 
 ## 📈 Exercícios de Fixação
@@ -82,4 +80,18 @@
 10. **[Desafio] Sistema de monitoramento**: simule a leitura contínua de um sensor até o usuário digitar `-1`. Exiba a quantidade de leituras e a média, sem incluir `-1` nos cálculos.
 
 ---
+
+# 📚 Resumo 08 - Funções
+
+## 📈 Exercícios de Fixação
+
+1. **[Fácil] Função de boas-vindas**: crie `apresentarMensagem()` e chame-a três vezes a partir de `main()`.
+2. **[Fácil] Calculadora de soma**: crie `somar()` que receba dois inteiros, retorne a soma e exiba em `main()`.
+3. **[Fácil] Verificador de par ou ímpar**: crie uma função que receba um inteiro e retorne `1` se par e `0` se ímpar, exibindo a mensagem em `main()`.
+4. **[Fácil] Conversor de temperatura**: crie uma função que receba Celsius e retorne o equivalente em Fahrenheit.
+5. **[Médio] Calculadora com funções**: crie funções separadas para soma, subtração, multiplicação e divisão, tratando divisão por zero.
+6. **[Médio] Alteração por valor**: crie uma função que altere a cópia de um parâmetro inteiro e mostre em `main()` que a variável original não mudou.
+7. **[Médio] Maior entre três números**: crie uma função que receba três inteiros e retorne o maior deles.
+8. **[Desafio] Fatorial recursivo**: implemente `fatorial()` recursivamente com caso base e exiba o resultado em `main()`.
+9. **[Desafio] Organização em funções**: crie um sistema de notas com funções separadas para leitura, cálculo da média e classificação, mantendo `main()` apenas coordenando o fluxo.
 
