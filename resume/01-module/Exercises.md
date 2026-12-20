@@ -95,3 +95,19 @@
 8. **[Desafio] Fatorial recursivo**: implemente `fatorial()` recursivamente com caso base e exiba o resultado em `main()`.
 9. **[Desafio] Organização em funções**: crie um sistema de notas com funções separadas para leitura, cálculo da média e classificação, mantendo `main()` apenas coordenando o fluxo.
 
+---
+
+# 📚 Resumo 09 - Estruturas, organização e fundamentos de dados
+
+## 📈 Exercícios de Fixação
+
+1. **Criar uma estrutura**: defina `struct Pessoa` (`nome`, `idade`, `altura`), declare uma instância e inicialize seus valores.
+2. **Aceder aos membros**: exiba `nome` e `idade` usando `.` e depois altere a idade.
+3. **Ponteiros com estruturas**: crie um ponteiro para `Pessoa` e use `->` para consultar e modificar a idade.
+4. **Utilizar `typedef`**: crie o alias `Produto` para uma estrutura com `nome`, `código` e `preço`.
+5. **Array de estruturas**: armazene 3 instâncias de `Produto` em um array e exiba os dados de cada uma.
+6. **Criar um `enum`**: defina `EstadoEquipamento` (`DESLIGADO`, `LIGADO`, `MANUTENCAO`) e teste uma variável com `if`.
+7. **Criar uma `union`**: defina `Valor` (`inteiro`, `decimal`, `caractere`) e atribua valores a cada membro um de cada vez.
+8. **Separar arquivos**: crie `main.c`, `operacoes.c` e `operacoes.h` (soma e subtração) e compile com GCC.
+9. **Encapsulamento**: crie um módulo `contador` com uma variável `static` e funções para incrementar, reiniciar e consultar.
+10. **Mini projeto**: construa um sistema de inventário de equipamentos eletrônicos unindo `struct`, `typedef`, `enum` e funções em múltiplos arquivos.
